@@ -41,7 +41,7 @@ public class User extends Paybook{
     	String responseInString = null;
     	try {
 	    	HashMap<String, Object> data = new HashMap<String, Object>();
-	    	ObjectMapper mapper = new ObjectMapper();
+	    	ObjectMapper mapper = mapper();
 	    	data.put("api_key", Paybook.api_key);
 	    	if(StringUtils.isNotBlank(name) && StringUtils.isBlank(id_user)){
 	    		data.put("name", name);
@@ -66,7 +66,6 @@ public class User extends Paybook{
 	    		}else{
 	    			response = call("users/" + id_user, Method.GET, data);
 	    			responseInString = response.get("response").toString();
-	    			System.out.println(responseInString);
 	    			users = mapper.readValue(responseInString, new TypeReference<List<User>>(){});
 	    	    	user = users.get(0);
 	    		}
@@ -127,7 +126,7 @@ public class User extends Paybook{
 			data.put("api_key", Paybook.api_key);
 			JSONObject response = call("users/", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			users = mapper.readValue(responseInString, new TypeReference<List<User>>(){});
 		} catch (JsonParseException e) {
 			// TODO Auto-generated catch block

@@ -9,7 +9,7 @@ import com.paybook.sync.Error;
 public class quickstart_sat {
 	static final String YOUR_API_KEY = "PAYBOOK_API_KEY";
 	static final boolean test_environment = false;
-	static final String BANK_NAME = "CIEC";
+	static final String BANK_NAME = "CIEC (Sandbox)";
 	static final String SAT_RFC = "RFC";
 	static final String SAT_CIEC = "CIEC";
 	static final String USERNAME = SAT_RFC;
@@ -52,7 +52,6 @@ public class quickstart_sat {
 			}//End of IF
 			
 			session = new Session(user);
-			System.out.println("Token: " + session.token);
 			
 			boolean sessionVerified = session.verify();
 			System.out.println("Sesion verified:" + sessionVerified);

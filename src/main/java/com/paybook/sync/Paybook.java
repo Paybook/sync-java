@@ -7,6 +7,8 @@ import java.util.regex.Pattern;
 
 import org.json.JSONObject;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.JsonNode;
 import com.mashape.unirest.http.Unirest;
@@ -22,7 +24,7 @@ import com.mashape.unirest.http.exceptions.UnirestException;
 
 public class Paybook {
 	
-	static final String paybook_url = "https://sync.paybook.com/v1/";
+	static final String paybook_url = "https://opendata-api.syncfy.com/v1/";
 	
 	protected static String api_key;
 	protected static Boolean logger;
@@ -174,6 +176,11 @@ public class Paybook {
 		HashMap<String, Object> data = new HashMap<String, Object>();
 		return call(endpoint,method,data,headers,null);	
 	}//End of call
+	
+	// New API fields must not break the parsing.
+	protected static ObjectMapper mapper(){
+		return new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+	}//End of mapper
 	
 	public static void log(String log){
 		if(Paybook.logger){

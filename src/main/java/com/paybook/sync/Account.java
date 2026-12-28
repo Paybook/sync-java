@@ -47,7 +47,7 @@ public class Account extends Paybook{
 			
 			response = call("accounts", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			accounts = mapper.readValue(responseInString, new TypeReference<List<Account>>(){});
 		}catch(Error e){
 			throw e;

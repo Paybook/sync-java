@@ -29,7 +29,7 @@ public class Credentials extends Paybook{
     	String responseInString = null;
 		try{
 			HashMap<String, Object> data = new HashMap<String, Object>();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			if(session != null && StringUtils.isBlank(id_user)){
 				data.put("token", session.token);
 			}else if(session == null && StringUtils.isNotBlank(id_user)){
@@ -38,7 +38,7 @@ public class Credentials extends Paybook{
 			}//End of IF
 			data.put("id_site", id_site);
 			data.put("credentials", credentials);
-			response = call("credentials", Method.POST, data);
+			response = call("credentials/pulls", Method.POST, data);
 			responseInString = response.get("response").toString();
 			Credentials credential = mapper.readValue(responseInString, Credentials.class);
 			
@@ -108,7 +108,7 @@ public class Credentials extends Paybook{
     	List<Credentials> credentials = null;
 		try{
 			HashMap<String, Object> data = new HashMap<String, Object>();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			if(session != null && StringUtils.isBlank(id_user)){
 				data.put("token", session.token);
 			}else if(session == null && StringUtils.isNotBlank(id_user)){
@@ -149,7 +149,7 @@ public class Credentials extends Paybook{
     	List<HashMap<String, Object>> status = null;
 		try{
 			HashMap<String, Object> data = new HashMap<String, Object>();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			if(session != null && StringUtils.isBlank(id_user)){
 				data.put("token", session.token);
 			}else if(session == null && StringUtils.isNotBlank(id_user)){
@@ -214,7 +214,6 @@ public class Credentials extends Paybook{
 			data.put("twofa", value);
 		
 			response = call(Method.POST, data, this.twofa);
-			System.out.println(response);
 			status = response.getBoolean("status");
 				
 		}catch(Error e){

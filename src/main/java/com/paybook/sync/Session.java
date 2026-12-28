@@ -23,8 +23,8 @@ public class Session extends Paybook{
     			data.put("api_key", Paybook.api_key);
     			data.put("id_user", user.id_user);
     			response = call("sessions/", Method.POST, data);
-    			this.iv = response.getJSONObject("response").get("iv").toString();
-    			this.key = response.getJSONObject("response").get("key").toString();
+    			this.iv = response.getJSONObject("response").optString("iv", null);
+    			this.key = response.getJSONObject("response").optString("key", null);
     			this.token = response.getJSONObject("response").get("token").toString();
     		}
     	}catch(Error e){

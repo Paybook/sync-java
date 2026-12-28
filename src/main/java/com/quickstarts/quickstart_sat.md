@@ -79,7 +79,6 @@ Para sincronizar las facturas del SAT primero tenemos que crear una sesión, la 
 
 ```java
 session = new Session(user);
-System.out.println("Token: " + session.token);
 ```
 
 ####8. Podemos validar la sesión creada:

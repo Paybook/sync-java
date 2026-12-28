@@ -19,7 +19,7 @@ import com.paybook.sync.User;
 public class quickstart_token {
 	static final String YOUR_API_KEY = "PAYBOOK_API_KEY";
 	static final boolean test_environment = true;
-	static final String BANK_NAME = "Token";
+	static final String BANK_NAME = "Token (2FA)";
 	static final String BANK_USERNAME = "test";
 	static final String BANK_PASSWORD = "test";
 	static final String USERNAME = "java_test";
@@ -62,7 +62,6 @@ public class quickstart_token {
 			}//End of IF
 			
 			session = new Session(user);
-			System.out.println("Token: " + session.token);
 			
 			boolean sessionVerified = session.verify();
 			System.out.println("Sesion verified:" + sessionVerified);
