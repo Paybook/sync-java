@@ -22,7 +22,7 @@ public class PaybookUnitTest {
 	static final String USER_ID_EXTERNAL = USERNAME + "_id_external";
 	
 	static final boolean IS_TEST = true;
-	static final String SITE_NAME = "Normal";
+	static final String SITE_NAME = "Normal (Simple Auth)";
 	static final String CREDENTIAL_USERNAME = "username";
 	static final String CREDENTIAL_PASSWORD = "password";
 	static final String CREDENTIAL_USERNAME_VALUE = "test";
@@ -205,9 +205,6 @@ public class PaybookUnitTest {
         try {
         	System.out.println("L.- Create User Session");
         	session = new Session(user);
-        	System.out.println("Token Session: " + session.token);
-        	System.out.println("Key Session: " + session.key);
-        	System.out.println("Iv Session: " + session.iv);
         	assertNotNull(session);
 		} catch (Error e) {
 			System.out.println(e.code);
@@ -264,9 +261,6 @@ public class PaybookUnitTest {
         try {
         	System.out.println("P.- Create User Session Again");
         	session = new Session(user);
-        	System.out.println("Token Session: " + session.token);
-        	System.out.println("Key Session: " + session.key);
-        	System.out.println("Iv Session: " + session.iv);
         	assertNotNull(session);
 		} catch (Error e) {
 			System.out.println(e.code);

@@ -10,7 +10,7 @@ public class quickstart_normal {
 	
 	static final String YOUR_API_KEY = "PAYBOOK_API_KEY";
 	static final boolean test_environment = true;
-	static final String BANK_NAME = "Normal";
+	static final String BANK_NAME = "Normal (Simple Auth)";
 	static final String BANK_USERNAME = "test";
 	static final String BANK_PASSWORD = "test";
 	static final String USERNAME = "java_test";
@@ -53,7 +53,6 @@ public class quickstart_normal {
 			}//End of IF
 			
 			session = new Session(user);
-			System.out.println("Token: " + session.token);
 			
 			boolean sessionVerified = session.verify();
 			System.out.println("Sesion verified:" + sessionVerified);

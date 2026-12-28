@@ -47,7 +47,7 @@ Descripción de los métodos de la clase:
 
 | Action         | REST API ENDPOINT                                 | LIBRARY METHOD                                  |
 | -------------- | ---------------------------------------- | ------------------------------------ |
-| Requests accounts of a user | GET https://sync.paybook.com/v1/accounts | ```static List [Account] = Account.get(session=Session,id_user=String)```          |
+| Requests accounts of a user | GET https://opendata-api.syncfy.com/v1/accounts | ```static List [Account] = Account.get(session=Session,id_user=String)```          |
 
 ### Attachments
 
@@ -61,8 +61,8 @@ Descripción de los métodos de la clase:
 
 | Action         | REST API ENDPOINT                                 | LIBRARY METHOD                                  |
 | -------------- | ---------------------------------------- | ------------------------------------ |
-| Requests attachments | GET https://sync.paybook.com/v1/attachments <br> GET https://sync.paybook.com/v1/attachments/:id_attachment <br> GET https://sync.paybook.com/v1/attachments/:id_attachment/extra | ```static list [Attachment] = Attachment.get(session=Session,id_user=String,id_attachment=String,extra=boolean)```          |
-| Request the number of attachments | GET https://sync.paybook.com/v1/attachments/counts | ```static int attachments_count = Attachment.get_count(session=Session,id_user=String)```          |
+| Requests attachments | GET https://opendata-api.syncfy.com/v1/attachments <br> GET https://opendata-api.syncfy.com/v1/attachments/:id_attachment <br> GET https://opendata-api.syncfy.com/v1/attachments/:id_attachment/extra | ```static list [Attachment] = Attachment.get(session=Session,id_user=String,id_attachment=String,extra=boolean)```          |
+| Request the number of attachments | GET https://opendata-api.syncfy.com/v1/attachments/counts | ```static int attachments_count = Attachment.get_count(session=Session,id_user=String)```          |
 
 ### Catalogues
 
@@ -80,11 +80,11 @@ Descripción de los métodos de la clase:
 
 | Action         | REST API ENDPOINT                                 | LIBRARY METHOD                                  |
 | -------------- | ---------------------------------------- | ------------------------------------ |
-| Request account types | GET https://sync.paybook.com/v1/catalogues/account_types   | ```static List [Account_type] = Catalogues.get_account_types(session=Session,id_user=String)```          |
-| Request attachment types | GET https://sync.paybook.com/v1/catalogues/attachment_types   | ```static List [Attachment_type] = Catalogues.get_attachment_types(session=Session,id_user=String)```          |
-| Request available countries | GET https://sync.paybook.com/v1/catalogues/countries   | ```static List [Country] = Catalogues.get_countries(session=Session,id_user=String)```          |
-| Request available sites | GET https://sync.paybook.com/v1/catalogues/sites   | ```static List [Site] = Catalogues.get_sites(session=Session,id_user=String)```          |
-| Request site organizations | GET https://sync.paybook.com/v1/catalogues/site_organizations   | ```static List [Site_organization] = Catalogues.get_site_organizations(session=Session,id_user=String)```          |
+| Request account types | GET https://opendata-api.syncfy.com/v1/catalogues/account_types   | ```static List [Account_type] = Catalogues.get_account_types(session=Session,id_user=String)```          |
+| Request attachment types | GET https://opendata-api.syncfy.com/v1/catalogues/attachment_types   | ```static List [Attachment_type] = Catalogues.get_attachment_types(session=Session,id_user=String)```          |
+| Request available countries | GET https://opendata-api.syncfy.com/v1/catalogues/countries   | ```static List [Country] = Catalogues.get_countries(session=Session,id_user=String)```          |
+| Request available sites | GET https://opendata-api.syncfy.com/v1/catalogues/sites   | ```static List [Site] = Catalogues.get_sites(session=Session,id_user=String)```          |
+| Request site organizations | GET https://opendata-api.syncfy.com/v1/catalogues/site_organizations   | ```static List [Site_organization] = Catalogues.get_site_organizations(session=Session,id_user=String)```          |
 
 ### Credentials
 
@@ -98,11 +98,11 @@ Descripción de los métodos de la clase:
 
 | Action         | REST API ENDPOINT                                 | LIBRARY METHOD                                  |
 | -------------- | ---------------------------------------- | ------------------------------------ |
-| Creates or updates credentials | POST https://sync.paybook.com/v1/credentials | ```Credentials credentials = Credential(session=String,id_user=str,id_site=String,credentials=HashMap<String,Object>)```          |
-| Deletes credentials | DELETE https://sync.paybook.com/v1/credentials/:id_credential | ```static boolean deleted Credentials.delete(session=Session,id_user=String,id_credential=String)```          |
+| Creates or updates credentials | POST https://opendata-api.syncfy.com/v1/credentials/pulls | ```Credentials credentials = Credential(session=String,id_user=str,id_site=String,credentials=HashMap<String,Object>)```          |
+| Deletes credentials | DELETE https://opendata-api.syncfy.com/v1/credentials/:id_credential | ```static boolean deleted Credentials.delete(session=Session,id_user=String,id_credential=String)```          |
 | Request status | GET status_url | ```List [HashMap<String,Object>] = credentials.get_status(session=Session,id_user=String)```          |
 | Set twofa | POST twofa_url | ```boolean set_twofa = credentials.set_twofa(session=Session,id_user=String,twofa_value=HashMap<String,Object>)```          |
-| Request register credentials | GET https://sync.paybook.com/v1/credentials | ```static list [Credentials] = Credentials.get(session=Session,id_user=String)```          |
+| Request register credentials | GET https://opendata-api.syncfy.com/v1/credentials | ```static list [Credentials] = Credentials.get(session=Session,id_user=String)```          |
 
 
 ### Sessions
@@ -118,9 +118,9 @@ Descripción de los métodos de la clase:
 
 | Action         | REST API ENDPOINT                                 | LIBRARY METHOD                                  |
 | -------------- | ---------------------------------------- | ------------------------------------ |
-| Creates a session | POST https://sync.paybook.com/v1/sessions   | ```Session session = Session(user=User)```          |
-| Verify a session | GET https://sync.paybook.com/v1/sessions/:token/verify | ```boolean verified = session.verify()```                  |
-| Deletes a session     | DELETE https://sync.paybook.com/v1/sessions/:token    | ```static boolean deleted = Session.delete(token=String)```|
+| Creates a session | POST https://opendata-api.syncfy.com/v1/sessions   | ```Session session = Session(user=User)```          |
+| Verify a session | GET https://opendata-api.syncfy.com/v1/sessions/:token/verify | ```boolean verified = session.verify()```                  |
+| Deletes a session     | DELETE https://opendata-api.syncfy.com/v1/sessions/:token    | ```static boolean deleted = Session.delete(token=String)```|
 
 
 ### Transactions
@@ -136,8 +136,8 @@ Descripción de los métodos de la clase:
 
 | Action         | REST API ENDPOINT                                 | LIBRARY METHOD                                  |
 | -------------- | ---------------------------------------- | ------------------------------------ |
-| Requests number of transactions | GET https://sync.paybook.com/v1/transactions/count | ```static int transactions_count = Transaction.get_count(session=Session,id_user=String)```          |
-| Requests transactions | GET https://sync.paybook.com/v1/transactions | ```static list [Transaction] = Transaction.get(session=Session,id_user=String)```          |
+| Requests number of transactions | GET https://opendata-api.syncfy.com/v1/transactions/count | ```static int transactions_count = Transaction.get_count(session=Session,id_user=String)```          |
+| Requests transactions | GET https://opendata-api.syncfy.com/v1/transactions | ```static list [Transaction] = Transaction.get(session=Session,id_user=String)```          |
 
 ### Users
 
@@ -152,6 +152,6 @@ Descripción de los métodos de la clase:
 
 | Action         | REST API ENDPOINT                                 | LIBRARY METHOD                                 |
 | -------------- | ---------------------------------------- | ------------------------------------ |
-| Creates a user | POST https://sync.paybook.com/v1/users   | ```User user = User(name=str,id_user=String)```          |
-| Deletes a user | DELETE https://sync.paybook.com/v1/users | ```static boolean deleted = User.delete(id_user=String)```                  |
-| Get users      | GET https://sync.paybook.com/v1/users    | ```static list [User] = User.get()```|
+| Creates a user | POST https://opendata-api.syncfy.com/v1/users   | ```User user = User(name=str,id_user=String)```          |
+| Deletes a user | DELETE https://opendata-api.syncfy.com/v1/users | ```static boolean deleted = User.delete(id_user=String)```                  |
+| Get users      | GET https://opendata-api.syncfy.com/v1/users    | ```static list [User] = User.get()```|

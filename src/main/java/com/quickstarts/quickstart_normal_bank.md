@@ -45,7 +45,6 @@ if(user == null){
 	user = new User(USERNAME);
 }//End of IF
 session = new Session(user);
-System.out.println("Token: " + session.token);
 ```
 
 ####2. Consultamos el catálogo de las instituciones de Paybook:

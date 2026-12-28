@@ -27,7 +27,7 @@ public class Catalogues extends Paybook{
 			log(data.toString());
 			response = call("catalogues/account_types", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			account_types = mapper.readValue(responseInString, new TypeReference<List<Account_Type>>(){});
 		}catch(Error e){
 			throw e;
@@ -68,7 +68,7 @@ public class Catalogues extends Paybook{
 			}//End of IF
 			response = call("catalogues/attachment_types", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			attachment_types = mapper.readValue(responseInString, new TypeReference<List<Attachment_Type>>(){});
 		}catch(Error e){
 			throw e;
@@ -106,7 +106,7 @@ public class Catalogues extends Paybook{
 			}//End of IF
 			response = call("catalogues/countries", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			countries = mapper.readValue(responseInString, new TypeReference<List<Country>>(){});
 		}catch(Error e){
 			throw e;
@@ -147,7 +147,7 @@ public class Catalogues extends Paybook{
 			}//End of IF
 			response = call("catalogues/sites", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			sities = mapper.readValue(responseInString, new TypeReference<List<Site>>(){});
 		}catch(Error e){
 			throw e;
@@ -196,7 +196,7 @@ public class Catalogues extends Paybook{
 			}//End of IF
 			response = call("catalogues/site_organizations", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			site_organizations = mapper.readValue(responseInString, new TypeReference<List<Site_Organization>>(){});
 		}catch(Error e){
 			throw e;

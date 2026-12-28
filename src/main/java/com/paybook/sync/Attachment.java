@@ -48,7 +48,7 @@ public class Attachment extends Paybook{
 			
 			response = call("attachments", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			attachments = mapper.readValue(responseInString, new TypeReference<List<Attachment>>(){});
 		}catch(Error e){
 			throw e;
@@ -159,7 +159,7 @@ public class Attachment extends Paybook{
 		JSONObject response = null;
 		try{
 			HashMap<String, Object> data = new HashMap<String, Object>();
-			ObjectMapper mapper = new ObjectMapper();
+			ObjectMapper mapper = mapper();
 			if(session != null && StringUtils.isBlank(id_user)){
 				data.put("token", session.token);
 			}else if(session == null && StringUtils.isNotBlank(id_user)){
@@ -169,7 +169,8 @@ public class Attachment extends Paybook{
 
 			response = call("attachments/" + id_attachment + "/extra", Method.GET, data);
 			String responseInString = response.get("response").toString();
-			attachments = mapper.readValue(responseInString, HashMap.class);
+			// The API returns an empty array when there is no extra data.
+			attachments = "[]".equals(responseInString) ? new HashMap<String,Object>() : mapper.readValue(responseInString, HashMap.class);
 		}catch(Error e){
 			throw e;
 		} catch (JsonParseException e) {
